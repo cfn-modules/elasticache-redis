@@ -247,16 +247,16 @@ Resources:
     Properties:
       AlarmActions:
       - 'Fn::ImportValue': !Sub '${AlertingModule}-Arn'
-      AlarmDescription: 'Average swap usage over last 10 minutes higher than 64 MB, performance may suffer'
+      AlarmDescription: 'Average swap usage over last 30 minutes higher than 128 MB, performance may suffer'
       Namespace: 'AWS/ElastiCache'
       OKActions:
       - 'Fn::ImportValue': !Sub '${AlertingModule}-Arn'
       MetricName: SwapUsage
       Statistic: Average
       Period: 600
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3
       ComparisonOperator: GreaterThanThreshold
-      Threshold: 67108864 # 64 MB in Bytes
+      Threshold: 134217728 # 128 MB in Bytes
       Dimensions:
       - Name: CacheClusterId
         Value: !Sub '${ReplicationGroup}-001'
@@ -266,16 +266,16 @@ Resources:
     Properties:
       AlarmActions:
       - 'Fn::ImportValue': !Sub '${AlertingModule}-Arn'
-      AlarmDescription: 'Average swap usage over last 10 minutes higher than 64 MB, performance may suffer'
+      AlarmDescription: 'Average swap usage over last 30 minutes higher than 128 MB, performance may suffer'
       Namespace: 'AWS/ElastiCache'
       OKActions:
       - 'Fn::ImportValue': !Sub '${AlertingModule}-Arn'
       MetricName: SwapUsage
       Statistic: Average
       Period: 600
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3
       ComparisonOperator: GreaterThanThreshold
-      Threshold: 67108864 # 64 MB in Bytes
+      Threshold: 134217728 # 128 MB in Bytes
       Dimensions:
       - Name: CacheClusterId
         Value: !Sub '${ReplicationGroup}-002'
